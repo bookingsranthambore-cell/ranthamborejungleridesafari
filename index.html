@@ -1133,7 +1133,21 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
         "telephone": "+918502965683",
         "contactType": "reservations",
         "url": "https://wa.me/918502965683",
-        "areaServed": "IN"
+        "areaServed": "IN",
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Wednesday",
+            "https://schema.org/Thursday",
+            "https://schema.org/Friday",
+            "https://schema.org/Saturday",
+            "https://schema.org/Sunday"
+          ],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
       },
       "sameAs": [
         "https://www.google.com/maps/place/Ranthambore+Jungle+Ride+Safari/data=!4m6!3m5!1s0x396e274a3d01b799:0x892a7bd3bb4db0a8!8m2!3d25.9955766!4d76.3834485!16s%2Fg%2F11xt_jhq_f",
