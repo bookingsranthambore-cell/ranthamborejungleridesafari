@@ -53,21 +53,73 @@
     @media(max-width:767px){.hero-bg{min-height:590px;padding:55px 24px;background-position:60% center}.hero-bg .flex{align-items:stretch}.planning-grid{grid-template-columns:1fr}.trust-strip{justify-content:flex-start;gap:8px 20px}.mobile-actions{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:#142e23;padding:8px;gap:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.mobile-actions a{flex:1;text-align:center;background:#fff;color:#183b2c;border-radius:8px;padding:12px;font-weight:700}.mobile-actions a:last-child{background:#216b43;color:white}body{padding-bottom:76px}}
   </style>
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    "name": "Ranthambore Jungle Ride Safari",
-    "url": "https://ranthamborejungleridesafaribooking.in/",
-    "telephone": "+918502965683",
-    "email": "bookingsranthambore@gmail.com",
-    "areaServed": {
-      "@type": "Place",
-      "name": "Ranthambore, Sawai Madhopur, Rajasthan, India"
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "TravelAgency",
+      "name": "Ranthambore Jungle Ride Safari",
+      "url": "https://ranthamborejungleridesafaribooking.in/",
+      "telephone": "+918502965683",
+      "email": "bookingsranthambore@gmail.com",
+      "areaServed": {
+        "@type": "Place",
+        "name": "Ranthambore, Sawai Madhopur, Rajasthan, India"
+      },
+      "description": "Enquiries for Ranthambore Gypsy Jeep Safari, Canter Safari, hotel and taxi services.",
+      "@id": "https://ranthamborejungleridesafaribooking.in/#business",
+      "logo": "https://ranthamborejungleridesafaribooking.in/logo.webp",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Travel services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Gypsy Safari",
+              "url": "https://ranthamborejungleridesafaribooking.in/gypsy-safari.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Canter Safari",
+              "url": "https://ranthamborejungleridesafaribooking.in/canter-safari.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Hotel booking assistance",
+              "url": "https://ranthamborejungleridesafaribooking.in/hotel-booking.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Taxi services",
+              "url": "https://ranthamborejungleridesafaribooking.in/taxi-services.html"
+            }
+          }
+        ]
+      }
     },
-    "description": "Enquiries for Ranthambore Gypsy Jeep Safari, Canter Safari, hotel and taxi services."
-  }
-  </script>
+    {
+      "@type": "WebSite",
+      "@id": "https://ranthamborejungleridesafaribooking.in/#website",
+      "url": "https://ranthamborejungleridesafaribooking.in/",
+      "name": "Ranthambore Jungle Ride Safari",
+      "publisher": {
+        "@id": "https://ranthamborejungleridesafaribooking.in/#business"
+      }
+    }
+  ]
+}</script>
   <link rel="preload" as="image" href="fort.webp">
 </head>
 
@@ -221,7 +273,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label for="phone" class="block text-sm font-bold mb-1">Phone Number</label>
-                <input type="tel" name="phone" id="phone" autocomplete="tel" inputmode="numeric" placeholder="10-digit number" required pattern="[0-9]{10}" class="w-full p-3 border border-gray-300 rounded">
+                <input type="tel" name="phone" id="phone" autocomplete="tel" inputmode="tel" placeholder="Phone with country code" required pattern="\+?[0-9 ()\-]{7,20}" class="w-full p-3 border border-gray-300 rounded">
               </div>
               <div>
                 <label for="email" class="block text-sm font-bold mb-1">Email ID (Optional)</label>
@@ -280,7 +332,7 @@
         <a href="mailto:bookingsranthambore@gmail.com" class="flex items-center gap-2 hover:text-safari-gold"><svg class="text-safari-orange" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg> bookingsranthambore@gmail.com</a>
         <a href="https://wa.me/918502965683" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-safari-gold"><svg class="text-safari-orange" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M4 20l1-5a9 9 0 1 1 4 4zM9 7l-1 3q2 5 7 6l2-2-3-2-1 1-3-3 1-1z"/></svg> WhatsApp</a>
       </div>
-      <p class="text-gray-500 text-sm">© <span id="year"></span> Ranthambore Jungle Ride Safari. All rights reserved.</p>
+      <p class="mb-4 text-sm"><a href="#terms">Booking terms</a> · <a href="#refund">Cancellation &amp; refunds</a> · <a href="#privacy">Privacy</a></p><p class="text-gray-500 text-sm">© <span id="year"></span> Ranthambore Jungle Ride Safari. All rights reserved.</p>
     </div>
   </footer>
 
@@ -308,8 +360,8 @@
     // Use the visitor's local date as the earliest selectable date.
     const dateInput = document.getElementById('date');
     const today = new Date();
-    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split('T')[0];
-    dateInput.min = localToday;
+    const localToday = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(today).filter(p=>p.type!=='literal').reduce((a,p)=>(a[p.type]=p.value,a),{});
+    dateInput.min = `${localToday.year}-${localToday.month}-${localToday.day}`;
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -350,7 +402,7 @@
       button.disabled = true;
       button.textContent = 'Sending enquiry...';
       status.className = 'text-sm text-center rounded p-3 bg-amber-100 text-amber-900';
-      status.textContent = 'WhatsApp has been opened. Submitting your email enquiry...';
+      status.textContent = 'Please send the prepared message in WhatsApp, or use the WhatsApp contact link if it did not open. Submitting your email enquiry...';
       status.classList.remove('hidden');
 
       try {
@@ -371,7 +423,7 @@
         }
       } catch (error) {
         status.className = 'text-sm text-center rounded p-3 bg-amber-100 text-amber-900';
-        status.textContent = 'WhatsApp has been opened. If the email enquiry did not go through, please send your details directly on WhatsApp or call us.';
+        status.textContent = 'Please send the prepared message in WhatsApp, or use the WhatsApp contact link if it did not open. If the email enquiry did not go through, please send your details directly on WhatsApp or call us.';
         button.textContent = 'WhatsApp enquiry opened';
       } finally {
         setTimeout(() => {
