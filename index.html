@@ -17,31 +17,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="style.css">
+  
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            safari: {
-              green: '#2f5233',
-              sand: '#f4f1ea',
-              orange: '#d97706',
-              dark: '#1a1a1a',
-              gold: '#fbbf24'
-            }
-          },
-          fontFamily: {
-            serif: ['Lora', 'serif'],
-            sans: ['Open Sans', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+
 
   <style>
     html { scroll-padding-top: 84px; }
@@ -76,6 +56,7 @@
     "description": "Enquiries for Ranthambore Gypsy Jeep Safari, Canter Safari, hotel and taxi services."
   }
   </script>
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1549366021-9f761d450615?q=80&amp;w=1920&amp;auto=format&amp;fit=crop">
 </head>
 
 <body class="bg-safari-sand text-safari-dark antialiased">
@@ -88,7 +69,7 @@
         Ranthambore <span class="text-safari-gold">Jungle Ride</span>
       </a>
       <button id="menuButton" class="md:hidden p-2 rounded border border-white/40 focus-ring" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation menu">
-        <i class="fas fa-bars" aria-hidden="true"></i>
+        <svg class="" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
       <div class="hidden md:flex items-center gap-6">
         <a href="#home" class="hover:text-safari-gold">Home</a>
@@ -115,7 +96,7 @@
     <!-- Hero -->
     <header id="home" class="hero-bg min-h-[78vh] md:min-h-[88vh] flex items-center justify-center text-center px-5 py-16">
       <div class="max-w-4xl">
-        <img src="logo.webp" alt="Ranthambore Jungle Ride logo" width="160" height="160" class="w-32 h-32 md:w-40 md:h-40 object-contain mx-auto mb-6 drop-shadow-2xl rounded-full" onerror="this.style.display='none'">
+        <img src="logo.webp" fetchpriority="high" alt="Ranthambore Jungle Ride logo" width="160" height="160" class="w-32 h-32 md:w-40 md:h-40 object-contain mx-auto mb-6 drop-shadow-2xl rounded-full" onerror="this.style.display='none'">
         <p class="uppercase tracking-[.18em] text-safari-gold font-bold text-sm mb-3">Explore the wild of Rajasthan</p>
         <h1 class="text-4xl md:text-6xl font-serif font-bold text-white mb-5 drop-shadow-md">
           Ranthambore Safari Booking
@@ -141,19 +122,19 @@
         </div>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <article class="bg-white rounded-xl shadow-md p-6 border-t-4 border-safari-orange">
-            <div class="text-safari-orange text-3xl mb-4"><i class="fas fa-truck-monster" aria-hidden="true"></i></div>
+            <div class="text-safari-orange text-3xl mb-4"><svg class="" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M3 16V8h12l5 5v3M5 16h14M8 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6M18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg></div>
             <h3 class="section-title text-xl font-bold text-safari-green mb-3">Gypsy Jeep Safari</h3>
             <p class="text-gray-700 leading-relaxed mb-5">Enquire about a Gypsy Jeep safari in Ranthambore. Send your preferred date, safari shift and number of visitors to check availability.</p>
             <a href="#booking" class="font-bold text-safari-orange hover:underline">Enquire for Gypsy Safari →</a>
           </article>
           <article class="bg-white rounded-xl shadow-md p-6 border-t-4 border-safari-orange">
-            <div class="text-safari-orange text-3xl mb-4"><i class="fas fa-bus" aria-hidden="true"></i></div>
+            <div class="text-safari-orange text-3xl mb-4"><svg class="" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M5 17V5q7-4 14 0v12H5M5 12h14M8 17v3M16 17v3M8 15h1M15 15h1"/></svg></div>
             <h3 class="section-title text-xl font-bold text-safari-green mb-3">Canter Safari</h3>
             <p class="text-gray-700 leading-relaxed mb-5">Planning a Canter safari? Submit your travel details and we will help you enquire about the available option.</p>
             <a href="#booking" class="font-bold text-safari-orange hover:underline">Enquire for Canter Safari →</a>
           </article>
           <article class="bg-white rounded-xl shadow-md p-6 border-t-4 border-safari-orange">
-            <div class="text-safari-orange text-3xl mb-4"><i class="fas fa-hotel" aria-hidden="true"></i></div>
+            <div class="text-safari-orange text-3xl mb-4"><svg class="" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M3 20V4h18v16M8 20v-5h8v5M7 8h2M15 8h2M7 12h2M15 12h2"/></svg></div>
             <h3 class="section-title text-xl font-bold text-safari-green mb-3">Hotels & Taxi Services</h3>
             <p class="text-gray-700 leading-relaxed mb-5">Also enquire about hotel stays and taxi services for your Ranthambore and Sawai Madhopur visit.</p>
             <a href="https://wa.me/918502965683?text=Hello%2C%20I%20want%20to%20enquire%20about%20hotel%20or%20taxi%20services%20in%20Ranthambore." target="_blank" rel="noopener noreferrer" class="font-bold text-safari-orange hover:underline">Ask on WhatsApp →</a>
@@ -271,9 +252,9 @@
       <h2 class="section-title text-2xl md:text-3xl font-bold mb-5">Ranthambore Jungle Ride</h2>
       <p class="text-gray-300 mb-6">Safari booking enquiries, hotels and taxi services in Ranthambore, Rajasthan.</p>
       <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 mb-7 text-sm md:text-base">
-        <a href="tel:+918502965683" class="flex items-center gap-2 hover:text-safari-gold"><i class="fas fa-phone-alt text-safari-orange" aria-hidden="true"></i> +91 85029 65683</a>
-        <a href="mailto:bookingsranthambore@gmail.com" class="flex items-center gap-2 hover:text-safari-gold"><i class="fas fa-envelope text-safari-orange" aria-hidden="true"></i> bookingsranthambore@gmail.com</a>
-        <a href="https://wa.me/918502965683" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-safari-gold"><i class="fab fa-whatsapp text-safari-orange" aria-hidden="true"></i> WhatsApp</a>
+        <a href="tel:+918502965683" class="flex items-center gap-2 hover:text-safari-gold"><svg class="text-safari-orange" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M5 3h4l2 5-3 2q2 5 6 6l2-3 5 2v4q-2 5-11-1T3 5z"/></svg> +91 85029 65683</a>
+        <a href="mailto:bookingsranthambore@gmail.com" class="flex items-center gap-2 hover:text-safari-gold"><svg class="text-safari-orange" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg> bookingsranthambore@gmail.com</a>
+        <a href="https://wa.me/918502965683" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-safari-gold"><svg class="text-safari-orange" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M4 20l1-5a9 9 0 1 1 4 4zM9 7l-1 3q2 5 7 6l2-2-3-2-1 1-3-3 1-1z"/></svg> WhatsApp</a>
       </div>
       <p class="text-gray-500 text-sm">© <span id="year"></span> Ranthambore Jungle Ride. All rights reserved.</p>
     </div>
@@ -288,14 +269,14 @@
       menuButton.setAttribute('aria-expanded', String(!isOpen));
       mobileMenu.classList.toggle('hidden');
       menuButton.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
-      menuButton.innerHTML = isOpen ? '<i class="fas fa-bars" aria-hidden="true"></i>' : '<i class="fas fa-times" aria-hidden="true"></i>';
+      menuButton.innerHTML = isOpen ? '<svg class="" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M3 6h18M3 12h18M3 18h18"/></svg>' : '<svg class="" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     });
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
         menuButton.setAttribute('aria-expanded', 'false');
         menuButton.setAttribute('aria-label', 'Open navigation menu');
-        menuButton.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
+        menuButton.innerHTML = '<svg class="" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
       });
     });
 
