@@ -1181,6 +1181,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
 }
 </script>
   
+<script defer src="rjr-analytics.js"></script>
 </head>
 
 <body class="bg-safari-sand text-safari-dark antialiased">
@@ -1346,7 +1347,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
               </div>
             </div>
             <p class="privacy-note">Your enquiry details are shared with WhatsApp and our email form provider (Web3Forms) to respond to your request. Do not enter identity document or payment details here. <a href="privacy-policy.html">Privacy Policy</a>.</p><button type="submit" id="submitBtn" class="w-full bg-safari-orange text-white font-bold py-4 rounded hover:bg-orange-700 transition text-lg shadow-md">Send Booking Enquiry</button>
-            <a id="whatsappFallback" hidden target="_blank" rel="noopener noreferrer" class="text-safari-green font-bold">Open prepared WhatsApp message</a>
+            <button type="button" id="whatsappFallback" hidden class="text-safari-green font-bold" style="cursor:pointer;text-decoration:underline">Open prepared WhatsApp message</button>
             <p id="formStatus" class="hidden text-sm text-center rounded p-3" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -1472,7 +1473,8 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
 
       const whatsappUrl = 'https://wa.me/918502965683?text=' + encodeURIComponent(message);
       const fallback = document.getElementById('whatsappFallback');
-      fallback.href = whatsappUrl;
+      fallback.onclick = () => window.open(whatsappUrl, '_blank', 'noopener');
+      if (window.rjrAnalyticsEvent) window.rjrAnalyticsEvent('booking_enquiry_attempt');
       fallback.hidden = false;
       window.open(whatsappUrl, '_blank', 'noopener');
 
@@ -1492,6 +1494,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
         const result = await response.json();
 
         if (response.ok && result.success) {
+          if (window.rjrAnalyticsEvent) window.rjrAnalyticsEvent('generate_lead');
           status.className = 'text-sm text-center rounded p-3 bg-green-100 text-green-800';
           status.textContent = 'Your email enquiry was submitted. Please complete sending the message in WhatsApp too.';
           button.textContent = 'Enquiry submitted';
