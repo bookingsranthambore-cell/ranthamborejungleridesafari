@@ -1,0 +1,9 @@
+/* Reserve space for hosting badge without hiding or modifying it. */
+:root { --rjr-badge-clearance: 72px; }
+footer { margin-bottom: var(--rjr-badge-clearance); }
+@media (max-width: 767px) {
+  body:has(.mobile-actions) { padding-bottom: calc(76px + var(--rjr-badge-clearance) + env(safe-area-inset-bottom, 0px)); }
+  body:has(.mobile-actions) footer { margin-bottom: 0; }
+  body .mobile-actions { padding-bottom: calc(8px + var(--rjr-badge-clearance) + env(safe-area-inset-bottom, 0px)); }
+  body:has(.mobile-actions) #rjr-analytics-panel { bottom: calc(76px + var(--rjr-badge-clearance) + env(safe-area-inset-bottom, 0px)); max-height: calc(100dvh - 180px); overflow-y: auto; }
+}
