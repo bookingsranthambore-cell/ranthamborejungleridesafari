@@ -17,15 +17,12 @@
   <meta property="og:image" content="https://ranthamborejungleridesafaribooking.in/fort.webp">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap"></noscript>
   <style id="homepage-base-css">
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 @layer properties;
 :root, :host {
-  --font-sans: "Open Sans",sans-serif;
-  --font-serif: Lora,serif;
+  --font-sans: system-ui,Arial,sans-serif;
+  --font-serif: Georgia,serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
   --color-orange-700: oklch(55.3% 0.195 38.402);
@@ -1035,7 +1032,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
 
   <style>
     html { scroll-padding-top: 84px; }
-    body { font-family: 'Open Sans', sans-serif; }
+    body { font-family: system-ui, Arial, sans-serif; }
     .hero-bg {
       background-image:
         linear-gradient(rgba(0,0,0,.62), rgba(0,0,0,.62)),
@@ -1043,7 +1040,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
       background-size: cover;
       background-position: center;
     }
-    .section-title { font-family: 'Lora', serif; }
+    .section-title { font-family: Georgia, serif; }
     .focus-ring:focus { outline: 3px solid #fbbf24; outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1195,7 +1192,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
 .fare{font:700 23px Georgia,serif;color:#20462f;margin-bottom:18px}
 .fare small{display:block;font:14px sans-serif;margin-top:6px}
 #guest-story{background:#14372b;padding:48px 5%;color:#fffaf0}
-#guest-story h2{font:600 clamp(30px,4vw,48px)/1.15 Lora,Georgia,serif;margin:0 0 26px}
+#guest-story h2{font:600 clamp(30px,4vw,48px)/1.15 Georgia,serif;margin:0 0 26px}
 #guest-story header{text-align:center}
 #guest-story header p{font-size:12px;letter-spacing:.17em;color:#f4ca80;text-transform:uppercase;margin-bottom:9px}
  .review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1140px;margin:auto}
@@ -1361,7 +1358,7 @@ const n=document.getElementById('calcNationality'),s=document.getElementById('ca
         </article>
         <article>
           <h3>Tripadvisor</h3>
-          <iframe title="Recent Tripadvisor reviews for Ranthambore Jungle Ride Safari" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{margin:0;font:14px sans-serif}#TA_selfserveprop712{width:240px;margin:auto}a{color:#184631}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+          <iframe title="Recent Tripadvisor reviews for Ranthambore Jungle Ride Safari" id="tripadvisor-widget" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" data-srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{margin:0;font:14px sans-serif}#TA_selfserveprop712{width:240px;margin:auto}a{color:#184631}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;div id=&quot;TA_selfserveprop712&quot; class=&quot;TA_selfserveprop&quot;&gt;&lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; href=&quot;https://www.tripadvisor.in/Attraction_Review-g297671-d34680712-Reviews-Ranthambore_Jungle_Ride_Safari-Sawai_Madhopur_Sawai_Madhopur_District_Rajasthan.html&quot;&gt;Ranthambore Jungle Ride Safari on Tripadvisor ↗&lt;/a&gt;&lt;/div&gt;
 &lt;script src=&quot;https://www.jscache.com/wejs?wtype=selfserveprop&amp;amp;uniq=712&amp;amp;locationId=34680712&amp;amp;lang=en_IN&amp;amp;rating=true&amp;amp;nreviews=3&amp;amp;writereviewlink=true&amp;amp;popIdx=false&amp;amp;iswide=false&amp;amp;border=false&amp;amp;display_version=2&quot;&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
           <a class="review-link" href="https://www.tripadvisor.in/Attraction_Review-g297671-d34680712-Reviews-Ranthambhore_Jungle_Ride_Safari-Sawai_Madhopur_Sawai_Madhopur_District_Rajasthan.html" target="_blank" rel="noopener noreferrer">Read reviews on Tripadvisor ↗</a>
@@ -1705,6 +1702,23 @@ for(const [k,val] of rows){const p=document.createElement('p');p.textContent=k+'
     });
   </script>
 <script>
+// Keep the reviews link available even if third-party scripts are blocked.
+(function lazyTripadvisor(){
+  const frame=document.getElementById('tripadvisor-widget');
+  if(!frame)return;
+  function load(){
+    frame.srcdoc=frame.dataset.srcdoc;
+    frame.removeAttribute('data-srcdoc');
+  }
+  if(!('IntersectionObserver' in window)){load();return;}
+  const observer=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting)){
+      observer.disconnect();
+      load();
+    }
+  },{rootMargin:'450px 0px'});
+  observer.observe(frame);
+})();
 async function showReviews(source,limit){
   const jd=source==="justdial";
   const box=document.getElementById(source+'-reviews');
