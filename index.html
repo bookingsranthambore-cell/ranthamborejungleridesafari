@@ -1209,6 +1209,9 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
 .source-panel strong{display:block;font-size:19px;line-height:1.35;margin-bottom:12px}#guest-story .source-panel strong a{text-underline-offset:2px;color:#103828}
 .source-panel .review-type{display:block;font-size:12px;color:#526054;margin-bottom:6px}
 .source-panel>div>div+div{border-top:1px solid #e6e7de;padding-top:7px}
+#more-jd summary{cursor:pointer;font-weight:700;color:#854115;padding:12px 0;border-top:1px solid #e6e7de}
+#more-jd:not([open]) summary span:last-child,#more-jd[open] summary span:first-child{display:none}
+#more-jd>div+div{border-top:1px solid #e6e7de;padding-top:7px}
 .source-panel .stars{color:#89510d;letter-spacing:1px;font-size:13px}
 .source-panel blockquote{font:14px/1.4 Arial,sans-serif;margin:2px 0 4px;overflow-wrap:anywhere}
 .source-panel .byline{margin:0 0 8px;font-size:12px;color:#526054;overflow-wrap:anywhere}
@@ -1367,9 +1370,20 @@ const n=document.getElementById('calcNationality'),s=document.getElementById('ca
           <h3>Justdial</h3>
           <div class="source-panel"><strong><a href="https://www.justdial.com/Sawai-Madhopur/Ranthambore-Jungle-Ride-Safari-Brihampuri/9999P7462-7462-251110182532-Z4A7_BZDET/reviews" target="_blank" rel="noopener noreferrer">Ranthambore Jungle Ride Safari</a></strong>
             <span class="review-type">Selected guest reviews</span>
-            <div id="justdial-reviews"><div><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Had a mind-blowing experience in Zone 3 today!”</blockquote><p class="byline">Harkesh Bairwa · 26 Oct</p></div>
-<div><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Their professionalism, punctuality, and deep knowledge of the jungle made all the difference.”</blockquote><p class="byline">pawan singh · 18 Oct</p></div>
-<div><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Unforgettable wildlife experience in Ranthambore!”</blockquote><p class="byline">waseem · 18 Oct</p></div></div>
+            <div id="justdial-reviews"><div><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Had a mind-blowing experience in Zone 3 today!”</blockquote><p class="byline">Harkesh Bairwa · 26 Oct 2026</p></div>
+<div><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Their professionalism, punctuality, and deep knowledge of the jungle made all the difference.”</blockquote><p class="byline">pawan singh · 18 Oct 2026</p></div>
+<div><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Unforgettable wildlife experience in Ranthambore!”</blockquote><p class="byline">waseem · 18 Oct 2026</p></div>
+<details id="more-jd">
+  <summary><span>Show 2 more reviews</span><span>Show fewer reviews</span></summary>
+  <div><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote>“It was such a thrilling and close encounter—my heart was racing, but we felt completely safe.”</blockquote>
+    <p class="byline">User · 26 Oct 2026</p>
+  </div>
+  <div><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote>“We visited Zone 9 on 18/10/2026 and were blessed with a spectacular tiger sighting.”</blockquote>
+    <p class="byline">Ajay singh · 18 Oct 2026</p>
+  </div>
+</details></div>
           </div>
           <a class="review-link" href="https://www.justdial.com/Sawai-Madhopur/Ranthambore-Jungle-Ride-Safari-Brihampuri/9999P7462-7462-251110182532-Z4A7_BZDET/reviews" target="_blank" rel="noopener noreferrer">Read reviews on Justdial ↗</a>
         </article>
