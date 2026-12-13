@@ -1194,10 +1194,20 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
 .jump a,#guest-story a{text-decoration:underline;text-underline-offset:5px}
 .fare{font:700 23px Georgia,serif;color:#20462f;margin-bottom:18px}
 .fare small{display:block;font:14px sans-serif;margin-top:6px}
-#guest-story{text-align:center;background:#16382d;color:white;padding:56px 6%}
-#guest-story figcaption{color:#ffdf95;text-transform:uppercase;letter-spacing:.16em;font-size:13px}
-blockquote{font:italic clamp(22px,3vw,35px)/1.35 Georgia,serif;max-width:795px;margin:20px auto}
-#guest-story p{margin-top:14px;font-size:14px}
+#guest-story{background:#14372b;padding:48px 5%;color:#fffaf0}
+#guest-story h2{font:600 clamp(30px,4vw,48px)/1.15 Lora,Georgia,serif;margin:0 0 26px}
+#guest-story header{text-align:center}
+#guest-story header p{font-size:12px;letter-spacing:.17em;color:#f4ca80;text-transform:uppercase;margin-bottom:9px}
+.review-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1040px;margin:auto}
+.review-pair article{background:#fffaf0;color:#19392d;border-radius:16px;padding:clamp(19px,3vw,32px);display:flex;flex-direction:column}
+.review-pair h3{display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:700;gap:8px;flex-wrap:wrap}
+.review-pair h3 span{letter-spacing:2px;color:#93520c;font-size:16px}
+.review-pair blockquote{font:italic clamp(18px,2vw,23px)/1.45 Georgia,serif;margin:18px 0 12px}
+.review-pair .byline{font-size:14px;margin:0 0 22px;color:#486054}
+.review-pair a{border-top:1px solid #d8d8c9;display:block;margin-top:auto;padding:15px 0 3px;color:#854115;font-weight:bold;font-size:15px}
+.review-pair a:hover{text-decoration:underline}
+#guest-story>p{text-align:center;color:#e6e6d6;font-size:13px;margin:19px auto 0}
+@media(max-width:700px){.review-pair{grid-template-columns:1fr;gap:14px}#guest-story{padding:32px 16px}}
 #language{display:block;margin:0 auto 18px;color:#19432f;border:1px solid #19432f;padding:7px 16px;border-radius:24px}
 #dateHint details,#releaseResult:not(:empty){background:#f5f1e5;padding:12px;margin-top:8px;color:#1c422e;font-size:14px}
 #dateHint summary{cursor:pointer;font-weight:bold}
@@ -1286,7 +1296,7 @@ html{scroll-padding-bottom:155px}
       </div>
     </header>
 
-    <section class="trust-strip" aria-label="Booking information"><a href="#guest-story">Read a guest review ↓</a><span>Gypsy &amp; Canter enquiries</span><a href="tel:+918502965683">Call +91 85029 65683</a></section>
+    <section class="trust-strip" aria-label="Booking information"><a href="#guest-story">Google &amp; Tripadvisor reviews ↓</a><span>Gypsy &amp; Canter enquiries</span><a href="tel:+918502965683">Call +91 85029 65683</a></section>
     <!-- Safari services -->
     <section id="safaris" class="py-16 px-5">
       <div class="container mx-auto max-w-6xl">
@@ -1327,7 +1337,24 @@ const rates=Array.from(document.querySelectorAll('#safari-prices tbody tr'),row=
 const n=document.getElementById('calcNationality'),s=document.getElementById('calcSafari'),g=document.getElementById('calcGuests'),t=document.getElementById('calcTotal'),w=document.getElementById('calcWhatsApp');function update(){const r=rates[Number(s.value)];const count=Number(g.value);w.hidden=!Number.isSafeInteger(count)||count<1;if(w.hidden){t.textContent='Enter a valid number of guests.';w.href='https://wa.me/918502965683';return;}const total=r[Number(n.value)]*(r[4]?1:count);t.textContent=count>r[3]?'Your group of '+count+' needs more than one vehicle. Request a group quote.':'Estimated starting total: ₹'+total.toLocaleString('en-IN')+(r[4]?' (full vehicle)':' ('+count+' seats)');w.href='https://wa.me/918502965683?text='+encodeURIComponent('Please confirm the final quote for '+r[0]+', '+n.options[n.selectedIndex].text+' visitors, '+count+' guests.');} [n,s,g].forEach(e=>e.addEventListener('input',update));update();})();</script>
 <section class="planning"><div class="container mx-auto max-w-6xl"><p class="eyebrow">Safari travel guides</p><h2>Explore before you book</h2><div class="planning-grid"><article><h3><a href="gypsy-safari.html">Gypsy Safari Guide</a></h3><p>Six-seat jeep options and booking enquiries.</p></article><article><h3><a href="canter-safari.html">Canter Safari Guide</a></h3><p>Shared safari options for groups.</p></article><article><h3><a href="safari-zones.html">Safari Zones Guide</a></h3><p>Plan your visit across the ten safari zones.</p></article></div></div></section>
     <section class="planning"><div class="container mx-auto max-w-6xl"><h2>Discover more of Ranthambore</h2><div class="planning-grid"><article><h3><a href="tiger-stories.html">Tiger Stories</a></h3><p>Discover Machli's legacy and responsible wildlife viewing.</p></article><article><h3><a href="hotel-booking.html">Hotel Booking</a></h3><p>Plan accommodation for your visit.</p></article><article><h3><a href="taxi-services.html">Taxi Services</a></h3><p>Enquire about station and hotel transfers.</p></article></div></div></section><!-- About -->
-    <figure id="guest-story"><figcaption>Guest review · Tripadvisor</figcaption><blockquote>“Seeing a beautiful Royal Bengal Tiger walking through the forest was absolutely breathtaking.”</blockquote><a href="https://www.tripadvisor.in/Attraction_Review-g297671-d34680712-Reviews-Ranthambhore_Jungle_Ride_Safari-Sawai_Madhopur_Sawai_Madhopur_District_Rajasthan.html">Roam33074164173 · December 2026 ↗</a><p>Wildlife sightings vary on every drive.</p></figure>
+    <section id="guest-story" aria-labelledby="review-heading">
+      <header><p>Selected guest reviews</p><h2 id="review-heading">What our guests say</h2></header>
+      <div class="review-pair">
+        <article>
+          <h3>Google <span role="img" aria-label="5 out of 5 stars">★★★★★</span></h3>
+          <blockquote>“Excellent safari experience! The agent was very professional, helpful, and well-organized…”</blockquote>
+          <p class="byline">Nature love WITH ASIF · Dec 2026</p>
+          <a href="https://www.google.com/maps/place/Ranthambore+Jungle+Ride+Safari/data=!4m6!3m5!1s0x396e274a3d01b799:0x892a7bd3bb4db0a8!8m2!3d25.9955766!4d76.3834485!16s%2Fg%2F11xt_jhq_f" target="_blank" rel="noopener noreferrer">Read reviews on Google ↗</a>
+        </article>
+        <article>
+          <h3>Tripadvisor <span role="img" aria-label="5 out of 5 stars">★★★★★</span></h3>
+          <blockquote>“Seeing a beautiful Royal Bengal Tiger walking through the forest was absolutely breathtaking.”</blockquote>
+          <p class="byline">Roam33074164173 · Dec 2026</p>
+          <a href="https://www.tripadvisor.in/Attraction_Review-g297671-d34680712-Reviews-Ranthambhore_Jungle_Ride_Safari-Sawai_Madhopur_Sawai_Madhopur_District_Rajasthan.html" target="_blank" rel="noopener noreferrer">Read reviews on Tripadvisor ↗</a>
+        </article>
+      </div>
+      <p>Excerpts from individual reviews. Wildlife sightings vary on every drive.</p>
+    </section>
     <section class="planning" id="field-notes"><article class="container mx-auto max-w-3xl"><p class="eyebrow">Wildlife journal</p>
 <h2>What to watch for at a Ranthambore waterhole</h2>
 <p>Before looking for a tiger, pause at the water’s edge. Watch where the deer are looking and listen for a sudden change in the sounds of the forest. An alarm call is a clue, and your guide can help you work out what might have startled the herd.</p>
