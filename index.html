@@ -1705,19 +1705,29 @@ for(const [k,val] of rows){const p=document.createElement('p');p.textContent=k+'
     });
   </script>
 <script>
-(async function showGoogleReviews(){
-  const box=document.getElementById('google-reviews');
+async function showReviews(source,limit){
+  const jd=source==="justdial";
+  const box=document.getElementById(source+'-reviews');
   try{
-    const response=await fetch('/google-reviews.json',{cache:'no-cache',credentials:'omit'});
+    const response=await fetch('/'+source+'-reviews.json',{cache:'no-cache',credentials:'omit'});
     if(!response.ok)return;
     const items=await response.json();
-    if(!Array.isArray(items))return;
+    if(!Array.isArray(items)|| (jd&&items.length!==limit))return;
+    const seen=new Set();
+    const more=jd?box.querySelector('details').cloneNode(true):null;
+    if(jd)more.replaceChildren(more.querySelector('summary'));
     const content=document.createDocumentFragment();
-    for(const r of items.slice(0,3)){
+    for(const r of items.slice(0,limit)){
+      const date=jd?r?.date:r?.month+'-01';
+      const published=new Date(date+'T00:00:00Z');
       if(!r || !Number.isInteger(r.stars) || r.stars<1 || r.stars>5 ||
-        !/^20[0-9]{2}-(0[1-9]|1[0-2])$/.test(r.month) ||
+        !/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(date) || !Number.isFinite(+published) ||
+        published.toISOString().slice(0,10)!==date ||
         typeof r.excerpt!=='string' || !r.excerpt.trim() || r.excerpt.length>160 ||
         typeof r.author!=='string' || !r.author.trim() || r.author.length>80)continue;
+      const key=r.author.trim()+'|'+r.excerpt.trim();
+      if(seen.has(key))continue;
+      seen.add(key);
       const card=document.createElement('div');
       const stars=document.createElement('span');
       stars.className='stars';
@@ -1728,13 +1738,20 @@ for(const [k,val] of rows){const p=document.createElement('p');p.textContent=k+'
       quote.textContent='“'+r.excerpt+'”';
       const by=document.createElement('p');
       by.className='byline';
-      by.textContent=r.author+' · '+new Date(r.month+'-01T00:00:00Z').toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
+      by.textContent=r.author+' · '+published.toLocaleDateString('en-GB',{day:jd?'numeric':undefined,month:'short',year:'numeric',timeZone:'UTC'});
       card.append(stars,quote,by);
-      content.append(card);
+      if(jd&&content.childElementCount===3)more.append(card);
+      else content.append(card);
+    }
+    if(jd){
+      if(seen.size!==limit || box.querySelector('details').open)return;
+      content.append(more);
     }
     if(content.childElementCount)box.replaceChildren(content);
   }catch{ /* Keep the server-rendered excerpt if the feed is unavailable. */ }
-})();
+}
+showReviews('google',3);
+showReviews('justdial',5);
 </script>
 </body>
 <!-- Branch deployment verification -->
