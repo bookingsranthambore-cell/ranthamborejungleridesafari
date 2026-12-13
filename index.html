@@ -1198,16 +1198,22 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
 #guest-story h2{font:600 clamp(30px,4vw,48px)/1.15 Lora,Georgia,serif;margin:0 0 26px}
 #guest-story header{text-align:center}
 #guest-story header p{font-size:12px;letter-spacing:.17em;color:#f4ca80;text-transform:uppercase;margin-bottom:9px}
-.review-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1040px;margin:auto}
-.review-pair article{background:#fffaf0;color:#19392d;border-radius:16px;padding:clamp(19px,3vw,32px);display:flex;flex-direction:column}
-.review-pair h3{display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:700;gap:8px;flex-wrap:wrap}
-.review-pair h3 span{letter-spacing:2px;color:#93520c;font-size:16px}
-.review-pair blockquote{font:italic clamp(18px,2vw,23px)/1.45 Georgia,serif;margin:18px 0 12px}
-.review-pair .byline{font-size:14px;margin:0 0 22px;color:#486054}
-.review-pair a{border-top:1px solid #d8d8c9;display:block;margin-top:auto;padding:15px 0 3px;color:#854115;font-weight:bold;font-size:15px}
-.review-pair a:hover{text-decoration:underline}
+ .review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1140px;margin:auto}
+.review-grid article{background:#fffaf0;color:#19392d;border-radius:16px;padding:18px;display:flex;flex-direction:column;min-width:0}
+.review-grid h3{font-size:19px;font-weight:700;text-align:center;margin:0 0 14px}
+.review-grid .review-link{border-top:1px solid #d8d8c9;display:block;margin-top:auto;padding:14px 0 0;color:#854115;font-weight:bold;font-size:15px;text-align:center}
 #guest-story>p{text-align:center;color:#e6e6d6;font-size:13px;margin:19px auto 0}
-@media(max-width:700px){.review-pair{grid-template-columns:1fr;gap:14px}#guest-story{padding:32px 16px}}
+.review-grid .source-panel,.review-grid iframe{background:white;box-sizing:border-box;width:100%;margin:0 auto 16px;flex:1}
+.review-grid iframe{min-height:332px;border:0}
+.source-panel{padding:14px;font:14px/1.45 Arial,sans-serif}
+.source-panel strong{display:block;font-size:19px;line-height:1.35;margin-bottom:12px}#guest-story .source-panel strong a{text-underline-offset:2px;color:#103828}
+.source-panel .review-type{display:block;font-size:12px;color:#526054;margin-bottom:6px}
+.source-panel>div>div+div{border-top:1px solid #e6e7de;padding-top:7px}
+.source-panel .stars{color:#89510d;letter-spacing:1px;font-size:13px}
+.source-panel blockquote{font:14px/1.4 Arial,sans-serif;margin:2px 0 4px;overflow-wrap:anywhere}
+.source-panel .byline{margin:0 0 8px;font-size:12px;color:#526054;overflow-wrap:anywhere}
+@media(max-width:965px){.review-grid{grid-template-columns:1fr;max-width:435px;gap:16px}#guest-story{padding:32px 14px}.review-grid article{padding:16px}}
+@media(max-width:360px){.review-grid article{padding:12px}}
 #language{display:block;margin:0 auto 18px;color:#19432f;border:1px solid #19432f;padding:7px 16px;border-radius:24px}
 #dateHint details,#releaseResult:not(:empty){background:#f5f1e5;padding:12px;margin-top:8px;color:#1c422e;font-size:14px}
 #dateHint summary{cursor:pointer;font-weight:bold}
@@ -1240,15 +1246,7 @@ html{scroll-padding-bottom:155px}
 }
 @media(prefers-reduced-motion:reduce){html.scroll-smooth{scroll-behavior:auto}}
 </style>
-<style>
-.review-pair iframe{width:100%;height:365px;border:0;margin:14px auto}
-#google-reviews{margin:10px 0 18px;overflow-wrap:anywhere}
-#google-reviews>div+div{border-top:1px solid #ded9ca;padding-top:12px}
-#google-reviews .stars{color:#90500b;letter-spacing:2px}
-#google-reviews blockquote{font-size:18px;margin:3px 0 7px}
-#google-reviews .byline{margin-bottom:12px}
-@media(max-width:359px){.review-pair article{padding:14px}}
-</style></head>
+</head>
 
 <body class="bg-safari-sand text-safari-dark antialiased">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:p-3 focus:text-black">Skip to content</a>
@@ -1304,7 +1302,7 @@ html{scroll-padding-bottom:155px}
       </div>
     </header>
 
-    <section class="trust-strip" aria-label="Booking information"><a href="#guest-story">Google &amp; Tripadvisor reviews ↓</a><span>Gypsy &amp; Canter enquiries</span><a href="tel:+918502965683">Call +91 85029 65683</a></section>
+    <section class="trust-strip" aria-label="Booking information"><a href="#guest-story">Google, Tripadvisor &amp; Justdial reviews ↓</a><span>Gypsy &amp; Canter enquiries</span><a href="tel:+918502965683">Call +91 85029 65683</a></section>
     <!-- Safari services -->
     <section id="safaris" class="py-16 px-5">
       <div class="container mx-auto max-w-6xl">
@@ -1347,24 +1345,36 @@ const n=document.getElementById('calcNationality'),s=document.getElementById('ca
     <section class="planning"><div class="container mx-auto max-w-6xl"><h2>Discover more of Ranthambore</h2><div class="planning-grid"><article><h3><a href="tiger-stories.html">Tiger Stories</a></h3><p>Discover Machli's legacy and responsible wildlife viewing.</p></article><article><h3><a href="hotel-booking.html">Hotel Booking</a></h3><p>Plan accommodation for your visit.</p></article><article><h3><a href="taxi-services.html">Taxi Services</a></h3><p>Enquire about station and hotel transfers.</p></article></div></div></section><!-- About -->
     <section id="guest-story" aria-labelledby="review-heading">
       <header><p>Selected guest reviews</p><h2 id="review-heading">What our guests say</h2></header>
-      <div class="review-pair">
+      <div class="review-grid">
         <article>
           <h3>Google</h3>
+          <div class="source-panel"><strong><a href="https://www.google.com/maps/place/Ranthambore+Jungle+Ride+Safari/data=!4m6!3m5!1s0x396e274a3d01b799:0x892a7bd3bb4db0a8!8m2!3d25.9955766!4d76.3834485!16s%2Fg%2F11xt_jhq_f" target="_blank" rel="noopener noreferrer">Ranthambore Jungle Ride Safari</a></strong>
+          <span class="review-type">Selected guest reviews</span>
           <div id="google-reviews">
             <blockquote>“Very nice Service”</blockquote>
             <p class="byline">Bheemsingh Rathore · Dec 2026</p>
-          </div>
-          <a href="https://www.google.com/maps/place/Ranthambore+Jungle+Ride+Safari/data=!4m6!3m5!1s0x396e274a3d01b799:0x892a7bd3bb4db0a8!8m2!3d25.9955766!4d76.3834485!16s%2Fg%2F11xt_jhq_f" target="_blank" rel="noopener noreferrer">Read reviews on Google ↗</a>
+          </div></div>
+          <a class="review-link" href="https://www.google.com/maps/place/Ranthambore+Jungle+Ride+Safari/data=!4m6!3m5!1s0x396e274a3d01b799:0x892a7bd3bb4db0a8!8m2!3d25.9955766!4d76.3834485!16s%2Fg%2F11xt_jhq_f" target="_blank" rel="noopener noreferrer">Read reviews on Google ↗</a>
         </article>
         <article>
           <h3>Tripadvisor</h3>
           <iframe title="Recent Tripadvisor reviews for Ranthambore Jungle Ride Safari" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{margin:0;font:14px sans-serif}#TA_selfserveprop712{width:240px;margin:auto}a{color:#184631}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;div id=&quot;TA_selfserveprop712&quot; class=&quot;TA_selfserveprop&quot;&gt;&lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; href=&quot;https://www.tripadvisor.in/Attraction_Review-g297671-d34680712-Reviews-Ranthambore_Jungle_Ride_Safari-Sawai_Madhopur_Sawai_Madhopur_District_Rajasthan.html&quot;&gt;Ranthambore Jungle Ride Safari on Tripadvisor ↗&lt;/a&gt;&lt;/div&gt;
 &lt;script src=&quot;https://www.jscache.com/wejs?wtype=selfserveprop&amp;amp;uniq=712&amp;amp;locationId=34680712&amp;amp;lang=en_IN&amp;amp;rating=true&amp;amp;nreviews=3&amp;amp;writereviewlink=true&amp;amp;popIdx=false&amp;amp;iswide=false&amp;amp;border=false&amp;amp;display_version=2&quot;&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
-          <a href="https://www.tripadvisor.in/Attraction_Review-g297671-d34680712-Reviews-Ranthambhore_Jungle_Ride_Safari-Sawai_Madhopur_Sawai_Madhopur_District_Rajasthan.html" target="_blank" rel="noopener noreferrer">Read reviews on Tripadvisor ↗</a>
+          <a class="review-link" href="https://www.tripadvisor.in/Attraction_Review-g297671-d34680712-Reviews-Ranthambhore_Jungle_Ride_Safari-Sawai_Madhopur_Sawai_Madhopur_District_Rajasthan.html" target="_blank" rel="noopener noreferrer">Read reviews on Tripadvisor ↗</a>
+        </article>
+        <article>
+          <h3>Justdial</h3>
+          <div class="source-panel"><strong><a href="https://www.justdial.com/Sawai-Madhopur/Ranthambore-Jungle-Ride-Safari-Brihampuri/9999P7462-7462-251110182532-Z4A7_BZDET/reviews" target="_blank" rel="noopener noreferrer">Ranthambore Jungle Ride Safari</a></strong>
+            <span class="review-type">Selected guest reviews</span>
+            <div id="justdial-reviews"><div><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Had a mind-blowing experience in Zone 3 today!”</blockquote><p class="byline">Harkesh Bairwa · 26 Oct</p></div>
+<div><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Their professionalism, punctuality, and deep knowledge of the jungle made all the difference.”</blockquote><p class="byline">pawan singh · 18 Oct</p></div>
+<div><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Unforgettable wildlife experience in Ranthambore!”</blockquote><p class="byline">waseem · 18 Oct</p></div></div>
+          </div>
+          <a class="review-link" href="https://www.justdial.com/Sawai-Madhopur/Ranthambore-Jungle-Ride-Safari-Brihampuri/9999P7462-7462-251110182532-Z4A7_BZDET/reviews" target="_blank" rel="noopener noreferrer">Read reviews on Justdial ↗</a>
         </article>
       </div>
-      <p>Selected Google excerpts and recent Tripadvisor reviews. Wildlife sightings vary on every drive.</p>
+      <p>Selected excerpts from Google and Justdial, alongside recent Tripadvisor reviews. Wildlife sightings vary on every drive.</p>
     </section>
     <section class="planning" id="field-notes"><article class="container mx-auto max-w-3xl"><p class="eyebrow">Wildlife journal</p>
 <h2>What to watch for at a Ranthambore waterhole</h2>
