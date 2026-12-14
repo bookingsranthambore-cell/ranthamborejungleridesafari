@@ -1,5 +1,20 @@
 [
-  {"author":"Bheemsingh Rathore","month":"2026-12","stars":5,"excerpt":"Very nice Service"},
-  {"author":"Nature love WITH ASIF","month":"2026-12","stars":5,"excerpt":"Excellent safari experience! The agent was very professional, helpful, and well-organized…"},
-  {"author":"manish meena","month":"2026-11","stars":5,"excerpt":"Excellent service wonderful team"}
+  {
+    "author": "Subhan Ali",
+    "month": "2026-12",
+    "stars": 5,
+    "excerpt": "It was an wonderful ride... Driver was well allinged and has a good knowledge of jungle.. We are..."
+  },
+  {
+    "author": "Bheemsingh Rathore",
+    "month": "2026-12",
+    "stars": 5,
+    "excerpt": "Very nice Service"
+  },
+  {
+    "author": "Nature love WITH ASIF",
+    "month": "2026-12",
+    "stars": 5,
+    "excerpt": "Excellent safari experience! The agent was very professional, helpful, and well-organized…"
+  }
 ]
