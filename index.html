@@ -1760,6 +1760,94 @@ async function showReviews(source,limit){
 showReviews('google',3);
 showReviews('justdial',5);
 </script>
+<!-- Safari help: local intent matching, no third-party chat service -->
+<style>
+#rideHelp{position:fixed;z-index:65;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));font:600 15px/1.4 system-ui;color:#183b2c}
+#rideHelp button,#rideHelp a{cursor:pointer;border-radius:24px;padding:10px 14px;background:#17412f;color:white;font:inherit;display:inline-block}
+#rideHelp #rhOpen{box-shadow:0 3px 15px #0003;border:1px solid #ead7af}
+#rhPanel{width:min(370px,calc(100vw - 28px));max-height:calc(100vh - 114px);max-height:calc(100dvh - 114px - env(safe-area-inset-bottom));overflow:auto;background:#fffdf7;border:1px solid #c9d5c9;border-radius:18px;box-shadow:0 10px 42px #0003;padding:14px}
+#rideHelp [hidden]{display:none!important}
+#rhPanel>div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#rhPanel #rhTop{justify-content:space-between;font-size:18px}
+#rhPanel #rhTopics button,#rhPanel #rhClose{background:#e5efe6;color:#173f31;padding:8px 11px;font-size:14px}
+#rhPanel p{font:400 15px/1.5 system-ui;margin:10px 0;white-space:pre-line}
+#rhPanel small{display:block;font-size:12px;font-weight:400;margin:8px 0}
+#rhPanel form{display:flex;gap:5px;margin:12px 0}
+#rhPanel input{min-width:0;flex:1;border:1px solid #678572;background:white;border-radius:10px;padding:9px;font:400 16px system-ui;color:#173f31}
+#rhPanel #rhLink{background:#f4c46e;color:#203627}
+@media(min-width:1100px){#rideHelp{bottom:24px;right:24px}}
+@media(max-height:410px){#rhPanel{max-height:calc(100dvh - 100px)}}
+</style>
+<aside id="rideHelp" aria-label="Safari chat">
+<button id="rhOpen" aria-controls="rhPanel" aria-expanded="false" hidden>☵ Ask Safari</button>
+<div id="rhPanel" hidden role="dialog" aria-label="Safari help">
+<div id="rhTop">Safari help<button id="rhClose" aria-label="Close safari chat">✕</button></div>
+<small>Automated guide · Hindi / English · No live availability</small>
+<div id="rhTopics"></div>
+<form><input aria-label="Your safari question" autocomplete="off" maxlength="180" placeholder="Ask about your trip…" required><button>Ask</button></form>
+<p role="status" id="rhAnswer">Namaste! What would you like to know?</p>
+<div><a id="rhLink" hidden></a><a href="https://wa.me/918502965683" target="_blank" rel="noopener noreferrer">WhatsApp team ↗</a></div>
+<small>Private booking assistance. Please don’t enter ID or payment details.</small>
+</div></aside>
+<script>
+(()=>{
+const root=document.getElementById('rideHelp'),el=id=>root.querySelector('#rh'+id),input=root.querySelector('input');
+const examples={
+rates:'prices price rate rates cost charges fees fare kitna kitne paisa kimat daam कितना कितने कीमत रेट किराया शुल्क',
+times:'timing timings time shift shifts morning evening afternoon subah sham shaam kab baje समय टाइम सुबह शाम बजे',
+stay:'hotel hotels resort rooms room stay accommodation villa होटल कमरे रुकना',
+taxi:'taxi cab pickup drop railway station airport transport car गाड़ी टैक्सी पिकअप स्टेशन',
+vehicle:'gypsy jeep canter center seater capacity difference seats जिप्सी कैंटर जीप सीट',
+book:'booking book reserve safari enquiry available availability tickets ticket permit tatkal zone zones current advance बुकिंग सफारी उपलब्ध टिकट जोन',
+help:'contact call phone whatsapp refund cancellation cancel payment number support help मोबाइल नंबर रिफंड कैंसिल संपर्क'
+};
+// Nearest example by character trigrams. Prefer exact terms and route uncertain questions to staff.
+function classify(s){
+ const words=s.toLowerCase().match(/[a-z]+|[\u0900-\u097f]+/g)||[];
+ const gram=w=>new Set(Array.from({length:w.length},(_,i)=>(' '+w+' ').slice(i,i+3)));
+ let max=.69,key='help';
+ for(const [k,v] of Object.entries(examples))for(const w of words){
+  if(v.split(' ').includes(w))return k;
+  if(w.length<5)continue;
+  const a=gram(w);
+  for(const ex of v.split(' ')){
+   const g=gram(ex),score=2*[...a].filter(x=>g.has(x)).length/(a.size+g.size);
+   if(score>max){key=k;max=score}
+  }
+ }
+ return key
+}
+function answer(s){
+ const hindi=/[\u0900-\u097f]|\b(kya|kitna|kitne|kab|baje|kaise|chaiye|chahiye|btao|batao|hai|h)\b/i.test(s);
+ const t=(en,hi)=>hindi?hi:en;
+ const data={
+ rates:[t('Listed rates (Indian / foreign). Confirm availability and the final price with our team.','सूची की दरें (भारतीय / विदेशी)। उपलब्धता और अंतिम राशि टीम से पूछें।'),'safari-prices','All prices'],
+ times:[t('Morning and afternoon shifts vary by season. Check your travel month in the timings table.','सुबह और दोपहर का समय मौसम के अनुसार बदलता है। तालिका में अपना महीना देखें।'),'safari-timings','Season timings'],
+ vehicle:[t('Gypsy seats 6. Canter seats 20. Tell us your group size and whether you prefer shared seats or a private vehicle.','जिप्सी में 6 और कैंटर में 20 सीटें हैं। ग्रुप का आकार और शेयरिंग या प्राइवेट की पसंद बताएं।'),'safaris','Safari options'],
+ stay:[t('For hotel options, send check-in and check-out dates, guest count and rooms needed on WhatsApp.','होटल के लिए आने-जाने की तारीख, मेहमान और कमरों की संख्या WhatsApp पर भेजें।')],
+ taxi:[t('Send your pickup point, destination, date, time and group size on WhatsApp for a taxi quote.','टैक्सी का किराया पूछने के लिए पिकअप, गंतव्य, तारीख, समय और यात्रियों की संख्या WhatsApp पर भेजें।')],
+ book:[t('Share your date, shift, guest count and vehicle preference. Our team will check availability. This enquiry does not confirm a booking or zone.','तारीख, शिफ्ट, यात्रियों की संख्या और गाड़ी बताएं। टीम उपलब्धता देखेगी। पूछताछ से बुकिंग या ज़ोन पक्का नहीं होता।'),'booking','Send enquiry'],
+ help:[t('Our team can help with this on WhatsApp or by phone at +91 85029 65683.','WhatsApp या कॉल पर हमारी टीम से बात करें। +91 85029 65683')]
+ };
+ const k=classify(s),[msg,id,label]=data[k];
+ let result=msg;
+ if(k==='rates'){
+ const rows=[...document.querySelectorAll('#safari-prices tbody tr')].map(r=>[...r.cells].map(c=>c.textContent.trim()));
+ result+='\n'+rows.filter(r=>r.length===4&&/^Advance /i.test(r[0])).map(r=>r[0]+': '+r[1]+' / '+r[2]+' · '+r[3]).join('\n')
+ }
+ el('Answer').textContent=result;el('Link').hidden=!id||!document.getElementById(id);
+ if(id){el('Link').textContent=label;el('Link').href='#'+id}
+ input.value='';el('Panel').scrollTop=el('Panel').scrollHeight
+}
+for(const label of ['Prices','Timings','Gypsy / Canter','Booking','Hotel','Taxi']){
+ const button=document.createElement('button');button.textContent=label;button.onclick=()=>answer(label);el('Topics').append(button)
+}
+function show(on){el('Open').hidden=on;el('Open').setAttribute('aria-expanded',String(on));el('Panel').hidden=!on;input.value='';(on?el('Close'):el('Open')).focus({preventScroll:true})}
+el('Open').hidden=false;el('Open').onclick=()=>show(true);el('Close').onclick=el('Link').onclick=()=>show(false);
+root.onkeydown=e=>{if(e.key==='Escape')show(false)};
+root.querySelector('form').onsubmit=e=>{e.preventDefault();answer(input.value)};
+})();
+</script>
 </body>
 <!-- Branch deployment verification -->
 </html>
