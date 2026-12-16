@@ -1769,7 +1769,7 @@ showReviews('justdial',5);
 #rideHelp [hidden]{display:none!important}
 #rhPanel>div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #rhPanel #rhTop{justify-content:space-between;font-size:18px}
-#rhPanel #rhTopics button,#rhPanel #rhClose{background:#e5efe6;color:#173f31;padding:8px 11px;font-size:14px}
+#rhPanel #rhChoices button,#rhPanel #rhTopics button,#rhPanel #rhClose{background:#e5efe6;color:#173f31;padding:8px 11px;font-size:14px}
 #rhPanel p{font:400 15px/1.5 system-ui;margin:10px 0;white-space:pre-line}
 #rhPanel small{display:block;font-size:12px;font-weight:400;margin:8px 0}
 #rhPanel form{display:flex;gap:5px;margin:12px 0}
@@ -1786,7 +1786,7 @@ showReviews('justdial',5);
 <div id="rhTopics"></div>
 <form><input aria-label="Your safari question" autocomplete="off" maxlength="180" placeholder="Ask about your trip…" required><button>Ask</button></form>
 <p role="status" id="rhAnswer">Namaste! What would you like to know?</p>
-<div><a id="rhLink" hidden></a><a href="https://wa.me/918502965683" target="_blank" rel="noopener noreferrer">WhatsApp team ↗</a></div>
+<div id="rhChoices"></div><div><a id="rhLink" hidden></a><a id="rhWa" href="https://wa.me/918502965683" target="_blank" rel="noopener noreferrer">WhatsApp team ↗</a></div>
 <small>Private booking assistance. Please don’t enter ID or payment details.</small>
 </div></aside>
 <script>
@@ -1817,7 +1817,52 @@ function classify(s){
  }
  return key
 }
-function answer(s){
+
+let plan=null;
+function clearPlan(){
+ plan=null;el('Choices').replaceChildren();el('Wa').href='https://wa.me/918502965683';el('Wa').textContent='WhatsApp team ↗';
+ el('Answer').textContent='Namaste! What would you like to know?';el('Link').hidden=true;input.value=''
+}
+function pick(text,fn){
+ const b=document.createElement('button');b.textContent=text;b.onclick=fn;el('Choices').append(b)
+}
+function collect(raw){
+ const s=raw.toLowerCase().replace(/[०-९]/g,c=>String(c.charCodeAt(0)-2406));
+ if(/^(reset|restart|cancel|रद्द)$/.test(s)){clearPlan();return}
+ plan=plan||{};
+ if(/[\u0900-\u097f]|\b(hai|chahiye|karni|log|chaiye|karna|liye|kro|h)\b/.test(s))plan.hi=true;
+ const tr=(a,b)=>plan.hi?b:a;
+ const d=s.match(/\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b/);
+ const now=new Date(Date.now()+19800000).toISOString().slice(0,10);
+ if(d){
+   const iso=d[3]+'-'+d[2].padStart(2,'0')+'-'+d[1].padStart(2,'0'),dt=new Date(iso+'T00:00:00Z');
+   plan.date=iso>=now&&isFinite(+dt)&&dt.toISOString().startsWith(iso)?iso.split('-').reverse().join('/'):''
+ }
+ const n=s.replace(/\d{1,2}[./-]\d{1,2}[./-]\d{4}/g,' ').match(/(?:^|\s)(\d{1,2})\s*(?:people|persons?|guests?|adults?|seats?|pax|log|लोग|यात्री|जन|$)/);
+ if(n)plan.count=Number(n[1])||null;
+ const morning=/morning|subah|सुबह/.test(s),late=/afternoon|evening|shaam|sham|शाम|दोपहर/.test(s);
+ if(morning||late)plan.shift=morning&&late?null:morning?'Morning':'Afternoon';
+ const jeep=/gypsy|jeep|जिप्सी|जीप/.test(s),bus=/canter|center|कैंटर/.test(s);
+ if(jeep||bus)plan.ride=jeep&&bus?null:jeep?'Gypsy':'Canter';
+ if(s==='help me choose')plan.ride='Please advise';
+ const parts=[plan.date,plan.count&&plan.count+' '+tr('guests','यात्री'),plan.shift,plan.ride].filter(Boolean);
+ let question='',opts=[];
+ if(!plan.date)question=tr('Which safari date? Enter DD/MM/YYYY, today or later.','सफारी किस दिन करनी है? आज या आगे की तारीख DD/MM/YYYY में लिखें।');
+ else if(!plan.count){question=tr('How many guests in total?','कुल कितने यात्री हैं?');opts=['1','2','4','6']}
+ else if(!plan.shift){question=tr('Morning or afternoon?','सुबह या दोपहर?');opts=['Morning','Afternoon']}
+ else if(!plan.ride){question=tr('Gypsy (6 seats) or Canter (20 seats)?','जिप्सी (6 सीट) या कैंटर (20 सीट)?');opts=['Gypsy','Canter','Help me choose']}
+ else question=tr('Review your details. Open WhatsApp and tap Send for prices and availability. No booking has been made.','जानकारी जाँचें। रेट और उपलब्धता पूछने के लिए WhatsApp खोलकर Send दबाएँ। बुकिंग अभी नहीं हुई है।');
+ el('Answer').textContent=[parts.join(' · '),question].filter(Boolean).join('\n');
+ el('Choices').replaceChildren();opts.forEach(o=>pick(o,()=>collect(o)));pick('Reset',clearPlan);
+ el('Wa').href='https://wa.me/918502965683'+(parts.length?'?text='+encodeURIComponent('Hello, please check Ranthambore safari availability and rates for '+parts.join(' · ')+'.'):'');
+ el('Wa').textContent=tr('Review in WhatsApp ↗','WhatsApp पर देखें ↗');
+ el('Link').hidden=true;input.value='';el('Panel').scrollTop=el('Panel').scrollHeight
+}
+function answer(s,topic=false){
+ s=s.replace(/[०-९]/g,c=>String(c.charCodeAt(0)-2406));
+ if(topic)clearPlan();
+ if(plan||/^(booking|book|बुकिंग)$/i.test(s.trim())||(!topic&&/\b(book|booking|reserve)\b|बुकिंग|\d{1,2}[./-]\d{1,2}[./-]\d{4}/i.test(s)&&!/(cancel|refund|payment|रद्द|रिफंड)/i.test(s)))return collect(s.trim());
+
  const hindi=/[\u0900-\u097f]|\b(kya|kitna|kitne|kab|baje|kaise|chaiye|chahiye|btao|batao|hai|h)\b/i.test(s);
  const t=(en,hi)=>hindi?hi:en;
  const data={
@@ -1840,9 +1885,9 @@ function answer(s){
  input.value='';el('Panel').scrollTop=el('Panel').scrollHeight
 }
 for(const label of ['Prices','Timings','Gypsy / Canter','Booking','Hotel','Taxi']){
- const button=document.createElement('button');button.textContent=label;button.onclick=()=>answer(label);el('Topics').append(button)
+ const button=document.createElement('button');button.textContent=label;button.onclick=()=>answer(label,true);el('Topics').append(button)
 }
-function show(on){el('Open').hidden=on;el('Open').setAttribute('aria-expanded',String(on));el('Panel').hidden=!on;input.value='';(on?el('Close'):el('Open')).focus({preventScroll:true})}
+function show(on){if(!on)clearPlan();el('Open').hidden=on;el('Open').setAttribute('aria-expanded',String(on));el('Panel').hidden=!on;input.value='';(on?el('Close'):el('Open')).focus({preventScroll:true})}
 el('Open').hidden=false;el('Open').onclick=()=>show(true);el('Close').onclick=el('Link').onclick=()=>show(false);
 root.onkeydown=e=>{if(e.key==='Escape')show(false)};
 root.querySelector('form').onsubmit=e=>{e.preventDefault();answer(input.value)};
