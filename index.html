@@ -1858,9 +1858,60 @@ function collect(raw){
  el('Wa').textContent=tr('Review in WhatsApp ↗','WhatsApp पर देखें ↗');
  el('Link').hidden=true;input.value='';el('Panel').scrollTop=el('Panel').scrollHeight
 }
+
+function travel(s,type){
+ const taxi=type==='taxi';
+ if(!plan||plan.service!==type){clearPlan();plan={service:type}}
+ const p=plan;
+ if(/[\u0900-\u097f]|\b(chahiye|chaiye|hai|liye|log|kro)\b/i.test(s))p.hi=true;
+ const t=(en,hi)=>p.hi?hi:en;
+ const today=new Date(Date.now()+19800000).toISOString().slice(0,10);
+ const dates=[...s.matchAll(/\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b/g)];
+ const valid=d=>{
+  const iso=d[3]+'-'+d[2].padStart(2,'0')+'-'+d[1].padStart(2,'0');
+  const dt=new Date(iso+'T00:00:00Z');
+  return iso>=today&&isFinite(+dt)&&dt.toISOString().startsWith(iso)?iso:''
+ };
+ if(dates.length){
+  if(taxi||!p.start||dates.length>1||p.end){p.start=valid(dates[0]);p.end=''}
+  if(!taxi&&p.start){const d=dates[1]||dates[0];if(valid(d)>p.start)p.end=valid(d)}
+ }
+ const n=s.match(/(?:^|\s)([1-9]\d?)\s*(guests?|people|persons?|pax|log|लोग|यात्री)/i);
+ const rooms=s.match(/(?:^|\s)([1-9]\d?)\s*(rooms?|कमरे|कमरा)/i);
+ if(n)p.people=n[1];
+ if(rooms&&!taxi)p.rooms=rooms[1];
+ if(/^[1-9]\d?$/.test(s)){if(!p.people)p.people=s;else if(!taxi)p.rooms=s}
+ const time=s.match(/\b([01]?\d|2[0-3]):[0-5]\d\b(?!\s*(?:am|pm))/i);
+ if(time&&taxi)p.time=time[0];
+ const stops=['Railway station','Hotel','Safari point','Jaipur airport','Other'];
+ if(taxi&&stops.includes(s)&&p.start&&p.people&&p.time){
+  if(!p.from)p.from=s;else if(s!==p.from||s==='Other')p.to=s
+ }
+ let q='',options=[];
+ if(!p.start)q=taxi?t('Travel date? DD/MM/YYYY','यात्रा की तारीख? DD/MM/YYYY'):t('Check-in date? DD/MM/YYYY','आने की तारीख? DD/MM/YYYY');
+ else if(!taxi&&!p.end)q=t('Check-out date after check-in? DD/MM/YYYY','जाने की तारीख आने के बाद की रखें। DD/MM/YYYY');
+ else if(!p.people){q=t('How many guests?','कितने यात्री हैं?');options=['1','2','4','6']}
+ else if(!taxi&&!p.rooms){q=t('How many rooms?','कितने कमरे चाहिए?');options=['1','2','3','4']}
+ else if(taxi&&!p.time)q=t('Pickup time in IST? Use 24-hour time, e.g. 14:30.','पिकअप का समय 24 घंटे में लिखें, जैसे 14:30।');
+ else if(taxi&&!p.to){q=p.from?t('Select drop-off','कहाँ जाना है?'):t('Select pickup','कहाँ से चलना है?');options=stops.filter(x=>x!==p.from||x==='Other')}
+ const parts=[taxi?'Taxi':'Hotel',p.start,p.end,p.people&&p.people+' guests',p.rooms&&p.rooms+' room(s)',p.time&&p.time+' IST',p.from&&'From '+p.from,p.to&&'To '+p.to].filter(Boolean);
+ el('Answer').textContent=parts.join(' · ')+'\n'+(q||t('Check the draft, add any exact locations and tap Send in WhatsApp for a quote. No reservation made.','WhatsApp में विवरण जाँचें, ज़रूरी जगह जोड़ें और रेट पूछने के लिए Send दबाएँ। अभी बुकिंग नहीं हुई है।'));
+ el('Choices').replaceChildren();options.forEach(o=>pick(o,()=>travel(o,type)));pick('Reset',clearPlan);
+ el('Wa').href='https://wa.me/918502965683?text='+encodeURIComponent('Please quote for '+parts.join(' · ')+'.');
+ el('Wa').textContent=t('Review in WhatsApp ↗','WhatsApp पर देखें ↗');
+ el('Link').hidden=true;input.value='';el('Panel').scrollTop=el('Panel').scrollHeight
+}
 function answer(s,topic=false){
  s=s.replace(/[०-९]/g,c=>String(c.charCodeAt(0)-2406));
  if(topic)clearPlan();
+ s=s.trim();
+ if(/^(reset|restart|cancel|रद्द)$/i.test(s))return clearPlan();
+ if(/cancel|refund|payment|रद्द|रिफंड|भुगतान/i.test(s)){clearPlan();s='contact'}
+ if(plan&&plan.service)return travel(s,plan.service);
+ if(!plan&&/\b(taxi|cab|transport)\b|टैक्सी|कैब/i.test(s))return travel(s,'taxi');
+ if(!plan&&/\b(hotels?|resorts?|rooms?|stay)\b|होटल|कमरे|कमरा/i.test(s))return travel(s,'stay');
+ if(!plan&&!topic&&!/price|rate|cost|किराया|कीमत/i.test(s)&&classify(s)==='book'&&!/zone|जोन|ज़ोन/i.test(s))return collect(s);
+ if(!plan&&!topic&&/gypsy|canter|jeep|जिप्सी|कैंटर/i.test(s)&&/\d+\s*(guests?|people|pax|log|लोग|seats?)/i.test(s)&&classify(s)!=='rates')return collect(s);
  if(plan||/^(booking|book|बुकिंग)$/i.test(s.trim())||(!topic&&/\b(book|booking|reserve)\b|बुकिंग|\d{1,2}[./-]\d{1,2}[./-]\d{4}/i.test(s)&&!/(cancel|refund|payment|रद्द|रिफंड)/i.test(s)))return collect(s.trim());
 
  const hindi=/[\u0900-\u097f]|\b(kya|kitna|kitne|kab|baje|kaise|chaiye|chahiye|btao|batao|hai|h)\b/i.test(s);
