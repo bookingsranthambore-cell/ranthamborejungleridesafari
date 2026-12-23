@@ -3,7 +3,7 @@
   'use strict';
   const id='G-WWELK2KGRP', key='rjr_analytics_consent_v1', disabled='ga-disable-'+id;
   let choice='', loaded=false, panel, settings;
-  const paths=['/','/index.html','/gypsy-safari.html','/canter-safari.html','/hotel-booking.html','/taxi-services.html','/safari-zones.html','/tiger-stories.html','/privacy-policy.html','/terms-and-conditions.html','/cancellation-refund-policy.html'];
+  const paths=['/','/index.html','/gypsy-safari.html','/canter-safari.html','/hotel-booking.html','/taxi-services.html','/safari-zones.html','/tiger-stories.html','/ranthambore-safari-price.html','/ranthambore-tatkal-safari-booking.html','/ranthambore-current-safari-booking.html','/privacy-policy.html','/terms-and-conditions.html','/cancellation-refund-policy.html'];
   function cleanPage(){return w.location.origin+(paths.includes(w.location.pathname)?w.location.pathname:'/');}
   function cleanRef(){try {const u=new URL(d.referrer);return /^https?:$/.test(u.protocol)?u.origin+'/':'';}catch{return '';}}
   function safeCampaign(){
